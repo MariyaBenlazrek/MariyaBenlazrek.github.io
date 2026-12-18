@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta name="author" content="{{ site.name }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% if title %}{{ title }} · {% endif %}{{ site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null, b = null;
+      try { t = localStorage.getItem("theme"); b = localStorage.getItem("mode"); } catch (e) {}
+      if (t !== "day" && t !== "night") t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+      d.dataset.theme = t;
+      if (b === "brief") d.classList.add("brief");
+      d.classList.add("js");
+    })();
+  </script>
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="{{ site.name }}, home">
+        <span class="chop" aria-hidden="true">MB</span>
+        <span class="brand-name">{{ site.name }}</span>
+      </a>
+      <nav id="nav" class="nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#hackathon">Hackathon</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#beyond">Beyond code</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button class="mode-toggle" type="button" aria-pressed="false" title="Switch between the full scroll and a 10-second summary">
+          <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
+          <span class="mode-label">Quick brief</span>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Switch to Inkstone Night">
+          <span class="tt-inner" aria-hidden="true">
+            <svg class="tt-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><g><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+            <svg class="tt-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          </span>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+          <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  {% if rail %}
+  <nav class="rail" aria-label="Chapters">
+    <span class="rail-line" aria-hidden="true"><span class="rail-fill"></span></span>
+    <ol>
+      <li><a href="#top" data-chapter="top"><span class="rail-node" aria-hidden="true"></span><span class="rail-label">Prologue</span></a></li>
+      <li><a href="#projects" data-chapter="projects"><span class="rail-node" aria-hidden="true"></span><span class="rail-label">Projects</span></a></li>
+      <li><a href="#hackathon" data-chapter="hackathon"><span class="rail-node" aria-hidden="true"></span><span class="rail-label">Hackathon</span></a></li>
+      <li><a href="#skills" data-chapter="skills"><span class="rail-node" aria-hidden="true"></span><span class="rail-label">Skills</span></a></li>
+      <li><a href="#beyond" data-chapter="beyond"><span class="rail-node" aria-hidden="true"></span><span class="rail-label">Beyond code</span></a></li>
+      <li><a href="#contact" data-chapter="contact"><span class="rail-node" aria-hidden="true"></span><span class="rail-label">Contact</span></a></li>
+    </ol>
+  </nav>
+  {% endif %}
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

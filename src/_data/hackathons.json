@@ -1,0 +1,20 @@
+[
+  {
+    "event": "MuslimHacks 2026",
+    "place": "2nd place",
+    "track": "At-Home Education challenge",
+    "venue": "Concordia University, Montréal",
+    "year": "2026",
+    "project": "EduHome",
+    "slug": "eduhome",
+    "summary": "A bilingual platform that walks Quebec homeschooling families through provincial requirements.",
+    "themes": [
+      "Bilingual platform design",
+      "Regulatory compliance",
+      "Tiered subscription model",
+      "Year-one financial projection"
+    ],
+    "repo": "https://github.com/MariyaBenlazrek/MuslimHacks",
+    "demo": ""
+  }
+]

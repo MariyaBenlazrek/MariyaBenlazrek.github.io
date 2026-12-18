@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "the-missing-piece",
+    "number": "I",
+    "title": "The Missing Piece",
+    "team": "Team of 3",
+    "hook": "A detective game, split into six microservices.",
+    "value": "Players sign in, open a mystery, gather evidence, interview a suspect and get a scorecard. Under the game is a real service-oriented system that a team can work on in parallel.",
+    "context": "Web programming final project, John Abbott College, 2026. I owned the Investigation and Evidence & Clue services.",
+    "stack": [
+      "ASP.NET Core",
+      "React + Vite",
+      "PostgreSQL",
+      "EF Core",
+      ".NET Aspire",
+      "Keycloak",
+      "Docker"
+    ],
+    "repo": "https://github.com/MariyaBenlazrek/TheMissingPiece",
+    "demo": "",
+    "dossier": [
+      {
+        "heading": "Architecture",
+        "text": "Six ASP.NET Core APIs and one React client. Each service is split into Domain, Data and Api projects, owns its own PostgreSQL database, and never references another service's code. .NET Aspire starts Postgres, Keycloak, all six APIs and the client with one command."
+      },
+      {
+        "heading": "My part",
+        "text": "The Investigation and Evidence & Clue services. I added an application service layer so controllers stop talking to repositories directly, which kept the business rules in one place and the controllers thin."
+      },
+      {
+        "heading": "Security",
+        "text": "The APIs are resource servers behind Keycloak. The React client signs in with authorization code + PKCE, so no client secret ships to the browser and no signing key lives in the repo."
+      },
+      {
+        "heading": "Testing",
+        "text": "Unit and integration tests for every service, plus a platform test that walks one player through all six APIs. Tests run on a throwaway SQLite file, so dotnet test needs no database running."
+      },
+      {
+        "heading": "Takeaway",
+        "text": "Clear boundaries make a team of three faster. Nobody waits on someone else's database."
+      }
+    ]
+  },
+  {
+    "slug": "eduhome",
+    "number": "II",
+    "title": "EduHome",
+    "team": "Hackathon team",
+    "badge": "2nd place · MuslimHacks 2026",
+    "hook": "Homeschooling, minus the paperwork.",
+    "value": "Quebec families who homeschool must file learning plans and progress reports. EduHome puts those requirements in one bilingual place, so parents spend their time teaching.",
+    "context": "MuslimHacks 2026 at Concordia University, At-Home Education challenge. Built in one weekend; placed 2nd.",
+    "stack": [
+      "Web prototype",
+      "FR / EN",
+      "Financial model"
+    ],
+    "repo": "https://github.com/MariyaBenlazrek/MuslimHacks",
+    "demo": "",
+    "dossier": [
+      {
+        "heading": "The problem",
+        "text": "Provincial homeschooling rules are real, but they are scattered across official documents and written for administrators, not parents."
+      },
+      {
+        "heading": "My part",
+        "text": "I built the interactive prototype we showed the judges and the venture's financial model: a tiered pricing structure and a year-one revenue and cost projection."
+      },
+      {
+        "heading": "Under pressure",
+        "text": "One weekend means cutting scope early. We built the flows a judge would click through and modelled the business behind them, instead of half-building everything."
+      },
+      {
+        "heading": "Takeaway",
+        "text": "Judges remember the business model as much as the demo. Build both."
+      }
+    ]
+  },
+  {
+    "slug": "myfunds",
+    "number": "III",
+    "title": "MyFunds",
+    "team": "Team of 3",
+    "hook": "Budgeting that asks “can I afford it?” instead of “log every coffee.”",
+    "value": "Most budgeting apps fail because nobody logs every purchase. MyFunds has students plan their month once, then check a purchase before they make it.",
+    "context": "Mobile application development course, John Abbott College, 2026. I built the Dashboard and Budget screens and the Smart Budget Rebalancer.",
+    "stack": [
+      "Kotlin",
+      "Compose Multiplatform",
+      "Supabase",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/ElnaraKanybek/MyFunds",
+    "demo": "",
+    "dossier": [
+      {
+        "heading": "Architecture",
+        "text": "A Kotlin Multiplatform project with shared business logic. One calculator class holds every budgeting formula, so all screens agree on the numbers. Data is stored in Supabase."
+      },
+      {
+        "heading": "My part",
+        "text": "The Dashboard and Budget screens, and the Smart Budget Rebalancer: a local algorithm on the Budget screen that suggests how to rebalance category budgets. No AI API needed."
+      },
+      {
+        "heading": "Team workflow",
+        "text": "GitHub Actions run a lint check on every pull request and build releases, and branch protection keeps the main branch reviewable."
+      },
+      {
+        "heading": "Takeaway",
+        "text": "The best feature we cut was expense tracking. Removing it made the app something people might actually keep using."
+      }
+    ]
+  }
+]

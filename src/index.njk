@@ -1,0 +1,262 @@
+---
+layout: base.njk
+bodyClass: home
+rail: true
+---
+{% macro hanko(id, label) %}
+<button class="hanko" type="button" data-seal="{{ id }}" aria-pressed="false" aria-label="Leave your seal on {{ label }}">
+  <span class="hanko-label">Leave your seal</span>
+  <span class="hanko-mark" aria-hidden="true"><span>Noted</span></span>
+</button>
+{% endmacro %}
+
+<canvas class="sakura-trail" aria-hidden="true"></canvas>
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <svg class="ridges" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ridge-1)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--ridge-1)" stop-opacity="0"/></linearGradient>
+      <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ridge-2)" stop-opacity=".6"/><stop offset=".9" style="stop-color:var(--ridge-2)" stop-opacity="0"/></linearGradient>
+      <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ridge-3)" stop-opacity=".78"/><stop offset=".85" style="stop-color:var(--ridge-3)" stop-opacity="0"/></linearGradient>
+      <filter id="wash"><feTurbulence type="fractalNoise" baseFrequency=".008 .05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
+    </defs>
+    <g filter="url(#wash)">
+      <path class="ridge" data-depth="0.08" fill="url(#r1)" d="M0 180 C120 120 190 90 260 140 S400 60 480 110 S640 160 720 90 S900 40 980 120 S1160 150 1240 80 S1380 110 1440 140 V420 H0Z"/>
+      <path class="ridge" data-depth="0.18" fill="url(#r2)" d="M0 270 C90 220 160 180 240 230 S380 160 470 220 S620 270 700 200 S860 150 950 230 S1110 260 1200 190 S1360 230 1440 210 V420 H0Z"/>
+      <path class="ridge" data-depth="0.3" fill="url(#r3)" d="M0 350 C110 300 170 280 250 320 S410 260 500 310 S650 360 760 300 S930 270 1010 330 S1180 340 1280 290 S1400 320 1440 310 V420 H0Z"/>
+    </g>
+  </svg>
+  <div class="mist mist-a" aria-hidden="true"></div>
+  <div class="mist mist-b" aria-hidden="true"></div>
+  <canvas class="petals" aria-hidden="true"></canvas>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow fade-up">{{ site.program }} · {{ site.school }} · {{ site.location }}</p>
+      <h1 id="hero-title">
+        <span class="line"><span>Mariya</span></span>
+        <span class="line"><span>Benlazrek</span></span>
+      </h1>
+      <p class="hero-sub fade-up">I build web apps, APIs and Android apps.</p>
+      <ul class="facts fade-up" aria-label="Quick facts">
+        <li><span>Seeking</span>Software development internship</li>
+        <li><span>Languages</span>French &amp; English</li>
+        <li><span>Highlight</span>2nd place, MuslimHacks 2026</li>
+      </ul>
+      <div class="actions fade-up">
+        <a class="btn btn-seal" href="#projects">Inspect the scrolls</a>
+        <a class="btn btn-line" href="{{ site.githubUrl }}" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn btn-line brief-jump" type="button">Quick brief</button>
+        <a class="btn btn-text" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-3d">
+        <div class="orb"></div>
+        <svg class="branch" viewBox="0 0 480 540">
+          <defs>
+            <g id="bloom">
+              <g class="petal-set">
+                <ellipse cx="0" cy="-7.5" rx="6" ry="7.5"/>
+                <ellipse cx="0" cy="-7.5" rx="6" ry="7.5" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-7.5" rx="6" ry="7.5" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-7.5" rx="6" ry="7.5" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-7.5" rx="6" ry="7.5" transform="rotate(288)"/>
+              </g>
+              <circle r="3.2" class="bloom-heart"/>
+              <g class="stamens"><circle cx="0" cy="-5" r="1"/><circle cx="4.5" cy="-1.8" r="1"/><circle cx="2.8" cy="4" r="1"/><circle cx="-2.8" cy="4" r="1"/><circle cx="-4.5" cy="-1.8" r="1"/></g>
+            </g>
+          </defs>
+          <path class="limb main" pathLength="1" d="M470 30 C420 80 380 120 350 175 C320 230 300 270 260 320 C220 370 170 400 110 470"/>
+          <path class="limb twig" pathLength="1" d="M352 172 C390 185 420 205 452 250"/>
+          <path class="limb twig" pathLength="1" d="M300 262 C262 240 238 210 222 165"/>
+          <path class="limb twig" pathLength="1" d="M238 344 C260 380 288 400 330 412"/>
+          <path class="limb twig" pathLength="1" d="M420 82 C400 60 390 40 392 18"/>
+          {% set blooms = [[352,172,1.25,0],[400,192,1,1],[452,250,1.1,2],[222,165,1.15,3],[246,214,0.9,4],[300,262,1.3,5],[238,344,1.05,6],[330,412,1.2,7],[285,396,0.85,8],[392,20,1,9],[412,70,0.8,10],[150,430,1,11],[110,470,0.9,12]] %}
+          {% for b in blooms %}
+          <g transform="translate({{ b[0] }} {{ b[1] }}) scale({{ b[2] }})"><g class="bloom" style="--d:{{ b[3] }}"><use href="#bloom"/></g></g>
+          {% endfor %}
+          <g class="buds"><circle cx="436" cy="226" r="3.6"/><circle cx="232" cy="190" r="3"/><circle cx="312" cy="405" r="3.4"/><circle cx="180" cy="410" r="3"/><circle cx="455" cy="48" r="3.2"/></g>
+        </svg>
+        <span class="hero-chop">MB</span>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#projects"><span class="sr-only">Skip to projects</span></a>
+</section>
+
+{% include "divider.njk" %}
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="kicker">Chapter I · Selected scrolls</p>
+      <h2 id="projects-title">Projects</h2>
+      <p class="chapter-intro">Three builds: a microservice game, a hackathon platform and a team Android app.</p>
+    </header>
+    <div class="folios">
+      {% for p in projects %}
+      <article class="folio" style="--i:{{ loop.index0 }}" aria-labelledby="folio-{{ p.slug }}">
+        <span class="rod" aria-hidden="true"></span>
+        <div class="folio-paper">
+          <div class="folio-head">
+            <span class="folio-num" aria-hidden="true">{{ p.number }}</span>
+            <p class="kicker">Scroll {{ p.number }} · {{ p.team }}</p>
+          </div>
+          {% if p.badge %}<p class="badge">{{ p.badge }}</p>{% endif %}
+          <h3 id="folio-{{ p.slug }}">{{ p.title }}</h3>
+          <p class="hook">{{ p.hook }}</p>
+          <p class="folio-value">{{ p.value }}</p>
+          <ul class="tags">{% for t in p.stack %}<li>{{ t }}</li>{% endfor %}</ul>
+          <div class="folio-actions">
+            <a class="btn btn-seal btn-sm" href="{{ p.repo }}" target="_blank" rel="noopener">GitHub repo<span class="sr-only">: {{ p.title }}</span></a>
+            <a class="btn btn-line btn-sm" href="/projects/{{ p.slug }}/" data-dialog="dossier-{{ p.slug }}">Open scroll<span class="sr-only">: {{ p.title }}</span></a>
+            {% if p.demo %}<a class="link" href="{{ p.demo }}" target="_blank" rel="noopener">Live demo<span class="sr-only">: {{ p.title }}</span></a>{% endif %}
+          </div>
+          {{ hanko(p.slug, p.title) }}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% for p in projects %}
+<dialog id="dossier-{{ p.slug }}" class="dossier" aria-labelledby="dossier-{{ p.slug }}-title">
+  <div class="dossier-sheet">
+    <button class="dossier-close" type="button" aria-label="Close {{ p.title }}">×</button>
+    <div id="dossier-{{ p.slug }}-title" class="sr-only">{{ p.title }}</div>
+    {% include "dossier.njk" %}
+  </div>
+</dialog>
+{% endfor %}
+
+{% include "divider.njk" %}
+
+<section id="hackathon" class="section section-surface" aria-labelledby="hackathon-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="kicker">Chapter II · Tournament chronicles</p>
+      <h2 id="hackathon-title">Hackathon</h2>
+    </header>
+    {% for h in hackathons %}
+    <article class="plaque reveal">
+      <div class="plaque-medal" aria-hidden="true">
+        <div class="coin">
+          <span class="coin-face coin-front"><b>2nd</b><small>Place</small></span>
+          <span class="coin-face coin-back"><small>{{ h.event | replace(" 2026", "") }}</small><b>{{ h.year }}</b></span>
+        </div>
+      </div>
+      <div class="plaque-body">
+        <p class="kicker">{{ h.venue }} · {{ h.year }}</p>
+        <h3>{{ h.place }}, {{ h.event }}</h3>
+        <p class="plaque-track">{{ h.track }} · Project: {{ h.project }}</p>
+        <p>{{ h.summary }}</p>
+        <ul class="tags tags-jade">{% for t in h.themes %}<li>{{ t }}</li>{% endfor %}</ul>
+        <div class="folio-actions">
+          <a class="btn btn-seal btn-sm" href="{{ h.repo }}" target="_blank" rel="noopener">GitHub repo</a>
+          <a class="btn btn-line btn-sm" href="/projects/{{ h.slug }}/" data-dialog="dossier-{{ h.slug }}">Open scroll</a>
+          {% if h.demo %}<a class="link" href="{{ h.demo }}" target="_blank" rel="noopener">Live mockup</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "divider.njk" %}
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="kicker">Chapter III · The craftsman's arsenal</p>
+      <h2 id="skills-title">Skills</h2>
+    </header>
+    <ol class="ledger">
+      {% for s in skills %}
+      <li class="ledger-row reveal" style="--i:{{ loop.index0 }}">
+        <span class="ledger-num" aria-hidden="true">{{ loop.index | pad }}</span>
+        <h3>{{ s.name }}</h3>
+        <ul class="tags">{% for t in s.items %}<li>{{ t }}</li>{% endfor %}</ul>
+        <p class="ledger-note">{{ s.note }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% include "divider.njk" %}
+
+<section id="beyond" class="section section-surface" aria-labelledby="beyond-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="kicker">Chapter IV · Beyond the blade</p>
+      <h2 id="beyond-title">Beyond code</h2>
+      <p class="chapter-intro">Where I learned patience, precision and how to explain things twice.</p>
+    </header>
+    <div class="beyond">
+      {% for b in beyond %}
+      <article class="beyond-item reveal" style="--i:{{ loop.index0 % 3 }}">
+        <p class="kicker">{{ b.where }} · {{ b.when }}</p>
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "divider.njk" %}
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="colophon reveal">
+      <p class="kicker">Chapter V · The dispatch</p>
+      <h2 id="contact-title">Let's work together.</h2>
+      <p class="contact-sub">I'm looking for a software development internship. Email is the fastest way to reach me.</p>
+      <div class="email-row">
+        <a class="email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <button class="copy-email" type="button" data-email="{{ site.email }}">
+          <span class="copy-label">Copy</span>
+          <span class="copy-seal" aria-hidden="true">Copied</span>
+        </button>
+        <span class="sr-only" aria-live="polite" id="copy-status"></span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-seal" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ site.email }}&amp;su={{ 'Internship opportunity' | urlencode }}" target="_blank" rel="noopener">Email me</a>
+        <a class="btn btn-line" href="{{ site.githubUrl }}" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-line" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+        {% if site.cv %}<a class="btn btn-line" href="{{ site.cv }}" target="_blank" rel="noopener">Résumé (PDF)</a>{% endif %}
+      </div>
+    </div>
+
+    <div class="omikuji reveal">
+      <button class="omi-draw" type="button" aria-controls="omi-slip">
+        <svg class="omi-tube" viewBox="0 0 80 150" aria-hidden="true">
+          <g class="omi-sticks"><rect x="30" y="6" width="5" height="40"/><rect x="38" y="0" width="5" height="46"/><rect x="46" y="9" width="5" height="37"/></g>
+          <rect class="omi-body" x="14" y="34" width="52" height="110" rx="4"/>
+          <path class="omi-band" d="M14 52h52M14 126h52"/>
+          <rect class="omi-label" x="30" y="68" width="20" height="44"/>
+        </svg>
+        <span class="omi-text">
+          <span class="omi-title">Draw a bamboo slip</span>
+          <span class="omi-hint">A lesson, a fact, or a reason to hire me.</span>
+        </span>
+      </button>
+      <div id="omi-slip" class="omi-slip" aria-live="polite">
+        <p class="omi-kind"></p>
+        <p class="omi-message"></p>
+      </div>
+      <script type="application/json" id="slips">{{ slips | dump | safe }}</script>
+    </div>
+
+    <footer class="colophon-foot">
+      <div>
+        <p class="kicker">Colophon</p>
+        <p>Set in Shippori Mincho, DM Sans and IBM Plex Mono. Built with Eleventy, a static site generator, and hosted on GitHub Pages. © {{ "" | year }} {{ site.name }}.</p>
+      </div>
+      {{ hanko("colophon", "this portfolio") }}
+    </footer>
+  </div>
+</section>

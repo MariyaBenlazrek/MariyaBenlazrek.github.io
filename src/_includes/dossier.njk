@@ -1,0 +1,20 @@
+<p class="kicker">Scroll {{ p.number }} · {{ p.team }}</p>
+<h2 class="dossier-title">{{ p.title }}</h2>
+<p class="dossier-hook">{{ p.hook }}</p>
+<dl class="vcs">
+  <div><dt>Value</dt><dd>{{ p.value }}</dd></div>
+  <div><dt>Context</dt><dd>{{ p.context }}</dd></div>
+  <div><dt>Stack</dt><dd><ul class="tags">{% for t in p.stack %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+</dl>
+<div class="dossier-body">
+  {% for d in p.dossier %}
+  <section>
+    <h3>{{ d.heading }}</h3>
+    <p>{{ d.text }}</p>
+  </section>
+  {% endfor %}
+</div>
+<div class="actions">
+  <a class="btn btn-seal" href="{{ p.repo }}" target="_blank" rel="noopener">View repository</a>
+  {% if p.demo %}<a class="btn btn-line" href="{{ p.demo }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
+</div>

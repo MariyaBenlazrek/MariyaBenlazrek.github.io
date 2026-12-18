@@ -1,0 +1,23 @@
+---
+layout: base.njk
+pagination:
+  data: projects
+  size: 1
+  alias: p
+permalink: "projects/{{ p.slug }}/"
+eleventyComputed:
+  title: "{{ p.title }}"
+  description: "{{ p.hook }} {{ p.value }}"
+---
+<article class="page-dossier">
+  <div class="wrap narrow">
+    <a class="back" href="/#projects">← All projects</a>
+    <div class="folio-sheet">
+      {% include "dossier.njk" %}
+    </div>
+    <nav class="pager" aria-label="Other projects">
+      {% if pagination.href.previous %}<a class="link" href="{{ pagination.href.previous }}">← Previous scroll</a>{% else %}<span></span>{% endif %}
+      {% if pagination.href.next %}<a class="link" href="{{ pagination.href.next }}">Next scroll →</a>{% endif %}
+    </nav>
+  </div>
+</article>

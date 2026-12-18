@@ -1,0 +1,9 @@
+[
+  {"id": "ymca", "year": "2019 – 20", "title": "Tutor", "place": "YMCA"},
+  {"id": "festival", "year": "2019 – 20", "title": "Volunteer", "place": "Ahuntsic-Cartierville Sports Festival"},
+  {"id": "ucmas", "year": "2022 – 23", "title": "Math & Abacus Instructor", "place": "UCMAS"},
+  {"id": "jac", "year": "In progress", "title": "DEC, Computer Technology", "place": "John Abbott College"},
+  {"id": "election", "year": "2025", "title": "Election Secretary", "place": "Élection Montréal"},
+  {"id": "hackathon", "year": "2026", "title": "2nd Place, MuslimHacks", "place": "Concordia University"},
+  {"id": "next", "year": "Next", "title": "Software Dev Intern", "place": "Your team?"}
+]

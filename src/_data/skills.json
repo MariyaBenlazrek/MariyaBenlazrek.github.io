@@ -1,0 +1,7 @@
+[
+  { "name": "Languages", "items": ["C#", "Python", "SQL", "JavaScript", "TypeScript", "Kotlin"], "note": "C# for most of my backend and desktop work, Python for algorithms and cryptography assignments." },
+  { "name": "Web & Backend", "items": ["ASP.NET Core", "Node.js", "REST APIs", "Microservices", "React", "WPF"], "note": "Six-service ASP.NET Core system with a React client; WPF desktop apps built with MVP." },
+  { "name": "Architecture & Quality", "items": ["MVC", "MVP", "Singleton", "API unit testing", "Agile / Scrum", "Cryptography basics"], "note": "Layered services, tested at unit and integration level, tracked in Scrum sprints." },
+  { "name": "Data", "items": ["PostgreSQL", "MySQL", "NoSQL", "EF Core"], "note": "One database per service; EF Core migrations; MongoDB for document data." },
+  { "name": "Tooling & Mobile", "items": ["Git", "GitHub Actions", "MSBuild", "Docker", ".NET Aspire", "Android Studio"], "note": "CI on pull requests, containers for local services, Android builds for playtesting." }
+]
