@@ -1,11 +1,38 @@
 [
-  { "kind": "Lesson", "text": "From the abacus: speed comes from structure. Teach the steps until nobody needs them." },
-  { "kind": "Lesson", "text": "From tutoring: if the first explanation doesn't work, the second one should be different, not louder." },
-  { "kind": "Lesson", "text": "From the election floor: when a process is official, “probably right” is wrong. Check twice, sign once." },
-  { "kind": "Fact", "text": "The Missing Piece runs six APIs. Each one owns its own database, and none of them share one." },
-  { "kind": "Fact", "text": "MyFunds' Smart Budget Rebalancer is a plain local algorithm. No AI API was harmed in the making of it." },
-  { "kind": "Hackathon", "text": "Judges remember the business model as much as the demo. At MuslimHacks I built both, and we placed 2nd." },
-  { "kind": "Why hire me", "text": "I've explained long division to ten-year-olds. I can explain your codebase in a pull request." },
-  { "kind": "Why hire me", "text": "Bilingual in French and English. Your error messages can be polite in both." },
-  { "kind": "Fact", "text": "Learning Mandarin tones taught me that tiny differences change the meaning. So do off-by-one errors." }
+  {
+    "kind": "Lesson",
+    "text": "From the abacus: speed comes from structure. Teach the steps until nobody needs them."
+  },
+  {
+    "kind": "Lesson",
+    "text": "From tutoring: if the first explanation doesn't work, the second one should be different, not louder."
+  },
+  {
+    "kind": "Lesson",
+    "text": "From the election floor: when a process is official, “probably right” is wrong. Check twice, sign once."
+  },
+  {
+    "kind": "Fact",
+    "text": "The Missing Piece runs six APIs. Each one owns its own database, and none of them share one."
+  },
+  {
+    "kind": "Fact",
+    "text": "MyFunds' Smart Budget Rebalancer suggests changes to your budget, but never applies them until you say yes."
+  },
+  {
+    "kind": "Hackathon",
+    "text": "Judges remember the business model as much as the demo. At MuslimHacks I built both, and we placed 2nd."
+  },
+  {
+    "kind": "Why hire me",
+    "text": "I've explained long division to ten-year-olds. I can explain your codebase in a pull request."
+  },
+  {
+    "kind": "Why hire me",
+    "text": "Bilingual in French and English. Your error messages can be polite in both."
+  },
+  {
+    "kind": "Fact",
+    "text": "Learning Mandarin tones taught me that tiny differences change the meaning. So do off-by-one errors."
+  }
 ]

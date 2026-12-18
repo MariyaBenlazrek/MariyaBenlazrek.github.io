@@ -81,13 +81,14 @@
     "number": "III",
     "title": "MyFunds",
     "team": "Team of 3",
-    "hook": "Budgeting that asks “can I afford it?” instead of “log every coffee.”",
-    "value": "Most budgeting apps fail because nobody logs every purchase. MyFunds has students plan their month once, then check a purchase before they make it.",
+    "hook": "A budget that answers “can I afford it?”",
+    "value": "MyFunds helps students plan a monthly budget, see how much they can safely spend each day, and check a purchase before they make it.",
     "context": "Mobile application development course, John Abbott College, 2026. I built the Dashboard and Budget screens and the Smart Budget Rebalancer.",
     "stack": [
       "Kotlin",
       "Compose Multiplatform",
       "Supabase",
+      "KtLint",
       "GitHub Actions"
     ],
     "repo": "https://github.com/ElnaraKanybek/MyFunds",
@@ -95,19 +96,19 @@
     "dossier": [
       {
         "heading": "Architecture",
-        "text": "A Kotlin Multiplatform project with shared business logic. One calculator class holds every budgeting formula, so all screens agree on the numbers. Data is stored in Supabase."
+        "text": "A Kotlin Multiplatform app with a shared Compose Multiplatform UI and Material 3 theme. The monthly plan from Monthly Setup feeds the Dashboard, Budget and Can I Afford It? screens, and data is stored in Supabase."
       },
       {
         "heading": "My part",
-        "text": "The Dashboard and Budget screens, and the Smart Budget Rebalancer: a local algorithm on the Budget screen that suggests how to rebalance category budgets. No AI API needed."
+        "text": "The Dashboard, the Budget screen with category progress bars, and the Smart Budget Rebalancer, which suggests category adjustments to help reach a higher monthly savings goal."
+      },
+      {
+        "heading": "Design decision",
+        "text": "The rebalancer creates a proposal instead of changing the plan directly. Nothing is applied until the user accepts it."
       },
       {
         "heading": "Team workflow",
-        "text": "GitHub Actions run a lint check on every pull request and build releases, and branch protection keeps the main branch reviewable."
-      },
-      {
-        "heading": "Takeaway",
-        "text": "The best feature we cut was expense tracking. Removing it made the app something people might actually keep using."
+        "text": "Each teammate builds on a feature branch and merges through reviewed pull requests. GitHub Actions runs a KtLint check on pull requests and builds releases."
       }
     ]
   }
